@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>RD Interior — Luxury Interior Design Studio</title>
+<meta name="description" content="RD Interior — Premium luxury interior design studio transforming spaces across West Bengal. 500+ projects. Book your free consultation."/>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;0,6..96,700;0,6..96,900;1,6..96,400;1,6..96,600;1,6..96,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+:root{
+  --forest:#05120A;--deep:#0B2016;--mid:#143322;--rich:#1C4730;
+  --accent:#2E7D52;--sage:#5BA878;--pale:#A8C9B6;
+  --white:#F3F7F1;--off:#E5EDE1;--pure:#FFFFFF;
+  --td:#B8CCBE;--tdd:#6E8F7A;
+  --serif:'Bodoni Moda',serif;--serif2:'Cormorant Garamond',serif;--sans:'DM Sans',sans-serif;
+  --ease:cubic-bezier(0.25,0.46,0.45,0.94);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--sans);font-weight:300;background:var(--forest);color:var(--td);overflow-x:hidden;cursor:none;}
+a{text-decoration:none;cursor:none;}
+img{display:block;}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:var(--forest);}
+::-webkit-scrollbar-thumb{background:var(--sage);border-radius:2px;}
+
+/* CURSOR */
+#cur{position:fixed;width:8px;height:8px;background:var(--sage);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:exclusion;}
+#curl{position:fixed;width:40px;height:40px;border:1px solid rgba(91,168,120,0.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left 0.12s var(--ease),top 0.12s var(--ease);}
+
+/* NAVBAR */
+#nav{position:fixed;inset:0 0 auto 0;z-index:900;display:flex;align-items:center;justify-content:space-between;padding:1.6rem 5%;transition:all 0.5s var(--ease);}
+#nav.solid{background:rgba(5,18,10,0.96);backdrop-filter:blur(24px);padding:1.1rem 5%;border-bottom:1px solid rgba(91,168,120,0.12);}
+.logo-wrap{display:flex;align-items:center;gap:0.9rem;}
+.logo-mark{width:46px;height:46px;border:1.5px solid var(--sage);display:grid;place-items:center;position:relative;transition:all 0.3s;}
+.logo-mark::before{content:'';position:absolute;inset:4px;border:0.5px solid rgba(91,168,120,0.25);}
+.logo-mark span{font-family:var(--serif);font-size:1rem;font-weight:700;color:var(--sage);letter-spacing:0.05em;}
+.logo-text-wrap{display:flex;flex-direction:column;}
+.logo-name{font-family:var(--serif);font-size:1.15rem;font-weight:600;color:var(--white);letter-spacing:0.06em;line-height:1;}
+.logo-sub{font-family:var(--sans);font-size:0.5rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--sage);margin-top:4px;}
+.nav-links{display:flex;align-items:center;gap:2.8rem;list-style:none;}
+.nav-links a{font-size:0.65rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--td);position:relative;transition:color 0.3s;}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;right:100%;height:1px;background:var(--sage);transition:right 0.3s var(--ease);}
+.nav-links a:hover{color:var(--white);}
+.nav-links a:hover::after{right:0;}
+.nav-cta-btn{display:inline-flex;align-items:center;gap:0.5rem;border:1px solid var(--sage);color:var(--sage)!important;padding:0.55rem 1.4rem;font-size:0.62rem!important;letter-spacing:0.2em!important;transition:all 0.3s!important;}
+.nav-cta-btn:hover{background:var(--sage)!important;color:var(--forest)!important;}
+.nav-cta-btn::after{display:none!important;}
+.burger{display:none;flex-direction:column;gap:6px;background:none;border:none;cursor:none;}
+.burger span{display:block;width:26px;height:1px;background:var(--white);transition:all 0.3s;}
+
+/* MOBILE MENU */
+#mob{display:none;position:fixed;inset:0;background:var(--deep);z-index:850;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;}
+#mob.on{display:flex;}
+#mob a{font-family:var(--serif);font-size:2.2rem;color:var(--white);transition:color 0.3s;}
+#mob a:hover{color:var(--sage);}
+.mob-close{position:absolute;top:1.5rem;right:5%;background:none;border:none;color:var(--white);font-size:1.6rem;cursor:none;}
+
+/* PAGE SECTIONS */
+.pg{display:none;}
+.pg.on{display:block;animation:fadeIn 0.5s var(--ease);}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity 0.9s var(--ease),transform 0.9s var(--ease);}
+.reveal.vis{opacity:1;transform:none;}
+.reveal-l{opacity:0;transform:translateX(-40px);transition:opacity 0.9s var(--ease),transform 0.9s var(--ease);}
+.reveal-l.vis{opacity:1;transform:none;}
+.reveal-r{opacity:0;transform:translateX(40px);transition:opacity 0.9s var(--ease),transform 0.9s var(--ease);}
+.reveal-r.vis{opacity:1;transform:none;}
+
+/* TYPOGRAPHY */
+.tag{display:inline-flex;align-items:center;gap:0.9rem;font-size:0.58rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--sage);margin-bottom:1.2rem;}
+.tag::before{content:'';width:30px;height:1px;background:var(--sage);}
+.h1{font-family:var(--serif);font-size:clamp(2.6rem,5.5vw,5.8rem);font-weight:700;line-height:1.1;color:var(--white);}
+.h2{font-family:var(--serif);font-size:clamp(1.9rem,3.5vw,3.6rem);font-weight:600;line-height:1.1;color:var(--white);}
+.italic{font-style:italic;color:var(--sage);}
+.sub{font-size:0.88rem;line-height:2;color:var(--tdd);}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:0.65rem;font-family:var(--sans);font-size:0.68rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;cursor:none;transition:all 0.35s var(--ease);padding:1rem 2.4rem;border:1px solid;}
+.btn-g{background:var(--sage);color:var(--forest);border-color:var(--sage);}
+.btn-g:hover{background:transparent;color:var(--sage);}
+.btn-o{background:transparent;color:var(--white);border-color:rgba(255,255,255,0.25);}
+.btn-o:hover{border-color:var(--sage);color:var(--sage);}
+.btn-dark{background:var(--forest);color:var(--white);border-color:var(--forest);}
+.btn-dark:hover{background:var(--sage);color:var(--forest);border-color:var(--sage);}
+
+/* ═══ HERO ═══ */
+#hero{height:100vh;min-height:680px;position:relative;display:flex;align-items:center;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,rgba(5,18,10,0.88) 0%,rgba(5,18,10,0.5) 55%,rgba(5,18,10,0.82) 100%),url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1900&q=85') center/cover no-repeat;animation:hzoom 14s ease-in-out infinite alternate;}
+@keyframes hzoom{from{transform:scale(1.04)}to{transform:scale(1.12)}}
+.hero-leaf{position:absolute;right:-80px;top:-80px;width:520px;height:520px;opacity:0.07;pointer-events:none;}
+.hero-topbar{position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--sage) 35%,var(--sage) 65%,transparent);}
+.hero-inner{position:relative;z-index:2;padding:0 5%;max-width:820px;margin-top:5rem;}
+.hero-tag-wrap{display:flex;align-items:center;gap:1rem;opacity:0;animation:fup 0.9s 0.3s forwards;}
+.hero-dot{width:8px;height:8px;border-radius:50%;background:var(--sage);box-shadow:0 0 12px var(--sage);}
+.hero-tag-txt{font-size:0.6rem;letter-spacing:0.4em;text-transform:uppercase;color:var(--pale);}
+.hero-h{margin:1.6rem 0 1.4rem;opacity:0;animation:fup 0.9s 0.5s forwards;}
+.hero-h em{font-style:italic;color:var(--sage);display:block;}
+.hero-p{font-size:0.95rem;line-height:2;color:rgba(180,210,195,0.8);max-width:520px;margin-bottom:2.8rem;opacity:0;animation:fup 0.9s 0.7s forwards;}
+.hero-btns{display:flex;gap:1.2rem;flex-wrap:wrap;opacity:0;animation:fup 0.9s 0.9s forwards;}
+@keyframes fup{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.scroll-ind{position:absolute;bottom:2.5rem;left:5%;display:flex;flex-direction:column;align-items:flex-start;gap:0.6rem;z-index:2;}
+.scroll-ind span{font-size:0.53rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--sage);}
+.scroll-line{width:1px;height:55px;background:linear-gradient(to bottom,var(--sage),transparent);animation:scrl 1.8s ease-in-out infinite;}
+@keyframes scrl{0%,100%{transform:scaleY(1);opacity:1}50%{transform:scaleY(0.4);opacity:0.4}}
+.hero-stats{position:absolute;bottom:2.5rem;right:5%;z-index:2;display:flex;gap:3rem;opacity:0;animation:fup 0.9s 1.1s forwards;}
+.hstat-num{font-family:var(--serif);font-size:2.4rem;font-weight:700;color:var(--sage);line-height:1;}
+.hstat-lbl{font-size:0.55rem;letter-spacing:0.2em;color:var(--pale);text-transform:uppercase;margin-top:5px;}
+
+/* MARQUEE */
+.marquee-bar{background:var(--sage);padding:0.95rem 0;overflow:hidden;}
+.marquee-track{display:inline-flex;gap:0;animation:mq 22s linear infinite;}
+.mq-item{font-family:var(--serif);font-size:0.85rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--forest);padding:0 2.5rem;border-right:1px solid rgba(5,18,10,0.25);white-space:nowrap;}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* SPLIT SECTION */
+.split-dark{display:grid;grid-template-columns:1fr 1fr;min-height:680px;}
+.split-img-side{position:relative;overflow:hidden;}
+.split-img-side img{width:100%;height:100%;object-fit:cover;filter:saturate(0.85) brightness(0.9);transition:transform 0.9s var(--ease);}
+.split-img-side:hover img{transform:scale(1.04);}
+.split-img-badge{position:absolute;bottom:2.5rem;right:-1px;background:var(--sage);padding:1.6rem 2rem;}
+.sib-num{font-family:var(--serif);font-size:2.4rem;font-weight:700;color:var(--forest);line-height:1;}
+.sib-lbl{font-size:0.54rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(5,18,10,0.7);margin-top:4px;}
+.split-img-line{position:absolute;top:0;right:0;bottom:0;width:3px;background:linear-gradient(to bottom,transparent,var(--sage) 30%,var(--sage) 70%,transparent);}
+.split-content{padding:6rem 5%;display:flex;flex-direction:column;justify-content:center;}
+
+/* PERKS */
+.perks{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:2.8rem;}
+.perk{padding:1.4rem;border:1px solid rgba(91,168,120,0.12);transition:border-color 0.3s,background 0.3s;}
+.perk:hover{border-color:var(--sage);background:rgba(91,168,120,0.05);}
+.perk-ic{width:38px;height:38px;border:1px solid var(--sage);display:grid;place-items:center;color:var(--sage);font-size:0.9rem;margin-bottom:1rem;}
+.perk-t{font-family:var(--serif);font-size:1rem;color:var(--white);margin-bottom:0.4rem;}
+.perk-d{font-size:0.76rem;line-height:1.7;color:var(--tdd);}
+
+/* SERVICES — WHITE */
+.srv-section{padding:7rem 5%;background:var(--white);}
+.srv-header{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:end;margin-bottom:5rem;}
+.srv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;background:rgba(46,125,82,0.12);}
+.srv-card{background:var(--white);padding:2.8rem 2.2rem;position:relative;overflow:hidden;cursor:none;transition:background 0.35s;}
+.srv-card::after{content:'';position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--accent);transition:width 0.4s var(--ease);}
+.srv-card:hover{background:var(--off);}
+.srv-card:hover::after{width:100%;}
+.srv-n{font-family:var(--serif2);font-size:3.5rem;font-weight:300;color:rgba(46,125,82,0.1);line-height:1;margin-bottom:0.8rem;}
+.srv-ic{width:46px;height:46px;border:1px solid var(--accent);display:grid;place-items:center;color:var(--accent);font-size:1rem;margin-bottom:1.4rem;transition:all 0.3s;}
+.srv-card:hover .srv-ic{background:var(--accent);color:var(--white);}
+.srv-name{font-family:var(--serif);font-size:1.15rem;color:var(--forest);margin-bottom:0.8rem;}
+.srv-desc{font-size:0.8rem;line-height:1.9;color:#4A6355;}
+.srv-link{display:inline-flex;align-items:center;gap:0.5rem;margin-top:1.4rem;font-size:0.6rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--accent);transition:gap 0.3s;}
+.srv-card:hover .srv-link{gap:1rem;}
+
+/* PROCESS */
+.proc-section{padding:7rem 5%;background:var(--deep);}
+.proc-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:5rem;position:relative;}
+.proc-steps::before{content:'';position:absolute;top:42px;left:12.5%;right:12.5%;height:1px;background:linear-gradient(90deg,transparent,var(--sage) 20%,var(--sage) 80%,transparent);}
+.pstep{text-align:center;padding:0 1.5rem;}
+.pstep-orb{width:84px;height:84px;border-radius:50%;border:1px solid var(--sage);display:grid;place-items:center;margin:0 auto 2rem;background:var(--deep);position:relative;z-index:1;font-family:var(--serif);font-size:1.6rem;color:var(--sage);transition:all 0.35s;}
+.pstep:hover .pstep-orb{background:var(--sage);color:var(--forest);box-shadow:0 0 30px rgba(91,168,120,0.35);}
+.pstep-t{font-family:var(--serif);font-size:1.05rem;color:var(--white);margin-bottom:0.6rem;}
+.pstep-d{font-size:0.76rem;line-height:1.8;color:var(--tdd);}
+
+/* PORTFOLIO */
+.port-section{padding:7rem 5%;background:var(--forest);}
+.port-filters{display:flex;gap:0.8rem;flex-wrap:wrap;margin:3rem 0 2.5rem;}
+.fb{background:none;border:1px solid rgba(91,168,120,0.2);color:var(--tdd);padding:0.5rem 1.3rem;font-family:var(--sans);font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;cursor:none;transition:all 0.3s;}
+.fb.on,.fb:hover{border-color:var(--sage);color:var(--sage);background:rgba(91,168,120,0.08);}
+.pg-grid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:220px;gap:8px;}
+.pi{position:relative;overflow:hidden;}
+.pi:nth-child(1){grid-column:span 7;grid-row:span 2;}
+.pi:nth-child(2){grid-column:span 5;}
+.pi:nth-child(3){grid-column:span 5;}
+.pi:nth-child(4){grid-column:span 4;grid-row:span 2;}
+.pi:nth-child(5){grid-column:span 4;}
+.pi:nth-child(6){grid-column:span 4;}
+.pi img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.65s var(--ease);}
+.pi:hover img{transform:scale(1.07);}
+.pi-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(5,18,10,0.92) 0%,transparent 55%);opacity:0;transition:opacity 0.4s;display:flex;align-items:flex-end;padding:1.5rem;}
+.pi:hover .pi-ov{opacity:1;}
+.pi-cat{font-size:0.57rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--sage);margin-bottom:0.3rem;}
+.pi-name{font-family:var(--serif);font-size:1.05rem;color:var(--white);}
+
+/* TESTIMONIALS — WHITE */
+.testi-section{padding:7rem 5%;background:var(--white);}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;margin-top:4rem;background:rgba(46,125,82,0.1);}
+.tc{background:var(--white);padding:2.5rem 2rem;transition:background 0.3s,transform 0.3s;}
+.tc:hover{background:var(--off);transform:translateY(-3px);}
+.tc-stars{color:var(--accent);font-size:0.7rem;margin-bottom:1.2rem;}
+.tc-quote{font-size:2.8rem;font-family:Georgia,serif;color:rgba(46,125,82,0.18);line-height:1;margin-bottom:0.4rem;}
+.tc-txt{font-family:var(--serif2);font-style:italic;font-size:1rem;line-height:1.9;color:#3A5545;margin-bottom:1.6rem;}
+.tc-auth{display:flex;align-items:center;gap:1rem;}
+.tc-av{width:44px;height:44px;border-radius:50%;border:2px solid var(--accent);display:grid;place-items:center;font-family:var(--serif);font-size:1.1rem;color:var(--accent);background:var(--off);flex-shrink:0;}
+.tc-name{font-family:var(--serif);font-size:0.95rem;color:var(--forest);}
+.tc-role{font-size:0.65rem;color:var(--accent);margin-top:2px;}
+
+/* CTA */
+.cta-wrap{position:relative;padding:8rem 5%;text-align:center;overflow:hidden;}
+.cta-bg{position:absolute;inset:0;background:linear-gradient(rgba(5,18,10,0.72),rgba(5,18,10,0.72)),url('https://images.unsplash.com/photo-1600210492493-0946911123ea?w=1800&q=80') center/cover;}
+
+/* BLOG */
+.blog-section{padding:7rem 5%;background:var(--deep);}
+.blog-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:1.5px;margin-top:4rem;background:rgba(91,168,120,0.08);}
+.bc{background:var(--deep);overflow:hidden;cursor:none;transition:background 0.3s;}
+.bc:hover{background:var(--mid);}
+.bc-img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;transition:transform 0.55s var(--ease);}
+.bc:hover .bc-img{transform:scale(1.04);}
+.bc-body{padding:1.8rem 1.5rem;}
+.bc-cat{font-size:0.57rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--sage);margin-bottom:0.6rem;}
+.bc-title{font-family:var(--serif);font-size:1.05rem;color:var(--white);line-height:1.4;margin-bottom:0.6rem;}
+.bc:first-child .bc-title{font-size:1.45rem;}
+.bc-ex{font-size:0.78rem;color:var(--tdd);line-height:1.8;}
+.bc-meta{display:flex;gap:1.2rem;margin-top:1.2rem;padding-top:1rem;border-top:1px solid rgba(91,168,120,0.1);font-size:0.63rem;color:var(--tdd);}
+.bc-meta i{color:var(--sage);}
+
+/* CONTACT */
+.contact-section{padding:7rem 5%;background:var(--forest);}
+.contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:6rem;margin-top:4rem;}
+.ci{display:flex;gap:1.2rem;align-items:flex-start;padding:1.5rem 0;border-bottom:1px solid rgba(91,168,120,0.1);}
+.ci-ic{width:44px;height:44px;min-width:44px;border:1px solid var(--sage);display:grid;place-items:center;color:var(--sage);}
+.ci-lbl{font-size:0.57rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--sage);margin-bottom:0.3rem;}
+.ci-val{font-family:var(--serif);font-size:1rem;color:var(--white);}
+.cf{display:flex;flex-direction:column;gap:1.2rem;}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;}
+.fg{display:flex;flex-direction:column;gap:0.4rem;}
+.fl{font-size:0.57rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--sage);}
+.fc{background:rgba(255,255,255,0.03);border:1px solid rgba(91,168,120,0.18);color:var(--white);font-family:var(--sans);font-size:0.85rem;font-weight:300;padding:0.9rem 1rem;outline:none;transition:border-color 0.3s;width:100%;}
+.fc:focus{border-color:var(--sage);background:rgba(91,168,120,0.04);}
+.fc::placeholder{color:rgba(110,143,122,0.6);}
+textarea.fc{resize:vertical;min-height:110px;}
+.fsel{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7'%3E%3Cpath d='M0 0l5 7 5-7z' fill='%235BA878'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;}
+.fsuccess{display:none;padding:0.9rem;border:1px solid var(--sage);background:rgba(91,168,120,0.08);color:var(--sage);font-size:0.8rem;text-align:center;}
+
+/* MAP */
+.map-sec{height:420px;position:relative;overflow:hidden;}
+.map-sec iframe{width:100%;height:100%;border:0;filter:grayscale(1) invert(0.85) hue-rotate(90deg) contrast(0.75);}
+.map-card{position:absolute;left:5%;top:50%;transform:translateY(-50%);background:var(--deep);border:1px solid rgba(91,168,120,0.25);padding:2.2rem;max-width:260px;z-index:2;}
+.map-card h3{font-family:var(--serif);font-size:1.2rem;color:var(--white);margin-bottom:0.7rem;}
+.map-card p{font-size:0.78rem;line-height:1.9;color:var(--tdd);}
+.map-pin{color:var(--sage);margin-bottom:0.8rem;font-size:1.2rem;}
+
+/* FOOTER */
+footer{background:var(--deep);border-top:1px solid rgba(91,168,120,0.12);}
+.footer-main{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:3rem;padding:5.5rem 5% 3.5rem;}
+.footer-about{font-size:0.8rem;line-height:2;color:var(--tdd);margin:1.2rem 0 1.6rem;}
+.socials{display:flex;gap:0.8rem;}
+.soc-a{width:36px;height:36px;border:1px solid rgba(91,168,120,0.18);display:grid;place-items:center;color:var(--tdd);font-size:0.85rem;transition:all 0.3s;}
+.soc-a:hover{border-color:var(--sage);color:var(--sage);}
+.fc-h{font-family:var(--serif);font-size:1rem;color:var(--white);margin-bottom:1.5rem;padding-bottom:0.8rem;border-bottom:1px solid rgba(91,168,120,0.15);}
+.fl-list{list-style:none;display:flex;flex-direction:column;gap:0.75rem;}
+.fl-list a{font-size:0.78rem;color:var(--tdd);transition:color 0.3s;display:flex;align-items:center;gap:0.5rem;}
+.fl-list a::before{content:'→';color:var(--sage);font-size:0.65rem;}
+.fl-list a:hover{color:var(--sage);}
+.footer-bot{padding:1.6rem 5%;border-top:1px solid rgba(255,255,255,0.04);display:flex;align-items:center;justify-content:space-between;font-size:0.68rem;color:var(--tdd);flex-wrap:wrap;gap:0.8rem;}
+.footer-bot span{color:var(--sage);}
+
+/* WHATSAPP + CALL */
+.wa-float{position:fixed;bottom:2rem;right:2rem;z-index:800;display:flex;flex-direction:column;align-items:flex-end;gap:0.8rem;}
+.wa-bubble{display:none;background:var(--deep);border:1px solid rgba(91,168,120,0.3);padding:1.2rem 1.4rem;max-width:230px;animation:popUp 0.3s var(--ease);}
+.wa-bubble.show{display:block;}
+@keyframes popUp{from{opacity:0;transform:scale(0.85) translateY(10px)}to{opacity:1;transform:none}}
+.wa-bubble p{font-size:0.78rem;line-height:1.7;color:var(--td);margin-bottom:0.8rem;}
+.wa-bubble strong{color:var(--white);}
+.wa-btn{width:58px;height:58px;background:#25D366;border-radius:50%;display:grid;place-items:center;color:white;font-size:1.5rem;box-shadow:0 4px 24px rgba(37,211,102,0.3);transition:transform 0.3s,box-shadow 0.3s;position:relative;cursor:none;border:none;}
+.wa-btn::before{content:'';position:absolute;inset:-5px;border-radius:50%;border:2px solid rgba(37,211,102,0.35);animation:waP 2.2s ease-in-out infinite;}
+@keyframes waP{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.25);opacity:0}}
+.wa-btn:hover{transform:scale(1.08);box-shadow:0 6px 30px rgba(37,211,102,0.5);}
+.call-float{position:fixed;bottom:2rem;left:2rem;z-index:800;}
+.call-a{display:flex;align-items:center;gap:0.8rem;background:var(--deep);border:1px solid rgba(91,168,120,0.3);padding:0.75rem 1.3rem;transition:all 0.3s;}
+.call-a:hover{background:var(--sage);border-color:var(--sage);}
+.call-a i{color:var(--sage);transition:color 0.3s;}
+.call-a:hover i{color:var(--forest);}
+.call-a span{font-size:0.7rem;letter-spacing:0.08em;color:var(--white);transition:color 0.3s;}
+.call-a:hover span{color:var(--forest);}
+
+/* MODAL */
+#modal-ov{display:none;position:fixed;inset:0;background:rgba(5,18,10,0.88);backdrop-filter:blur(8px);z-index:1000;align-items:center;justify-content:center;padding:2rem;}
+#modal-ov.show{display:flex;}
+.modal-box{background:var(--deep);border:1px solid rgba(91,168,120,0.25);padding:3.5rem;max-width:540px;width:100%;position:relative;animation:fup 0.4s var(--ease);max-height:90vh;overflow-y:auto;}
+.modal-x{position:absolute;top:1.2rem;right:1.5rem;background:none;border:none;color:var(--tdd);font-size:1.5rem;cursor:none;transition:color 0.3s;}
+.modal-x:hover{color:var(--white);}
+.modal-tag-s{font-size:0.55rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--sage);margin-bottom:0.6rem;}
+.modal-h{font-family:var(--serif);font-size:2rem;color:var(--white);margin-bottom:0.5rem;}
+.modal-sub{font-size:0.8rem;color:var(--tdd);margin-bottom:2rem;line-height:1.7;}
+
+/* ABOUT PAGE */
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:3.5rem;}
+.team-card{overflow:hidden;}
+.team-img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;filter:saturate(0.7);transition:filter 0.4s;}
+.team-card:hover .team-img{filter:saturate(1);}
+.team-info{padding:1.2rem 0;border-bottom:1px solid rgba(91,168,120,0.2);}
+.team-name{font-family:var(--serif);font-size:1.05rem;color:var(--white);}
+.team-role{font-size:0.63rem;letter-spacing:0.15em;color:var(--sage);margin-top:4px;}
+.tl{position:relative;padding-left:2rem;margin-top:4rem;max-width:600px;}
+.tl::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--sage),transparent);}
+.tl-item{position:relative;padding:0 0 3rem 2.5rem;}
+.tl-dot{position:absolute;left:-4.5px;top:7px;width:10px;height:10px;border:2px solid var(--sage);border-radius:50%;background:var(--deep);}
+.tl-yr{font-size:0.68rem;letter-spacing:0.2em;color:var(--sage);margin-bottom:0.3rem;}
+.tl-t{font-family:var(--serif);font-size:1.15rem;color:var(--white);margin-bottom:0.4rem;}
+.tl-d{font-size:0.8rem;color:var(--tdd);line-height:1.8;}
+.ab-mv{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:3rem;}
+.mvcard{padding:3rem;border:1px solid rgba(46,125,82,0.18);transition:border-color 0.3s,background 0.3s;background:var(--white);}
+.mvcard:hover{border-color:var(--accent);background:var(--off);}
+.mvcard-ic{font-size:1.8rem;color:var(--accent);margin-bottom:1.2rem;}
+.mvcard h3{font-family:var(--serif);font-size:1.4rem;color:var(--forest);margin-bottom:0.9rem;}
+.mvcard p{font-size:0.84rem;line-height:2;color:#4A6355;}
+.srv-hero{position:relative;padding:9rem 5% 7rem;text-align:center;overflow:hidden;}
+.srv-hero-bg{position:absolute;inset:0;background:linear-gradient(rgba(5,18,10,0.75),rgba(5,18,10,0.75)),url('https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1800&q=80') center/cover;}
+.srv-hero>*{position:relative;z-index:1;}
+.sp{height:80px;background:var(--forest);}
+.sp-dark{height:80px;background:var(--deep);}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .split-dark{grid-template-columns:1fr;}
+  .split-img-side{min-height:420px;}
+  .srv-header{grid-template-columns:1fr;gap:2rem;}
+  .srv-grid{grid-template-columns:1fr 1fr;}
+  .contact-grid{grid-template-columns:1fr;gap:3.5rem;}
+  .footer-main{grid-template-columns:1fr 1fr;gap:2.5rem;}
+  .team-grid{grid-template-columns:1fr 1fr;}
+  .proc-steps{grid-template-columns:1fr 1fr;gap:3rem;}
+  .proc-steps::before{display:none;}
+}
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .burger{display:flex;}
+  .hero-stats{display:none;}
+  .pg-grid{grid-template-columns:1fr 1fr;grid-auto-rows:180px;}
+  .pi:nth-child(n){grid-column:span 1;grid-row:span 1;}
+  .perks{grid-template-columns:1fr;}
+  .fr{grid-template-columns:1fr;}
+  .blog-grid{grid-template-columns:1fr;}
+  .testi-grid{grid-template-columns:1fr;}
+  .footer-main{grid-template-columns:1fr;}
+  .footer-bot{flex-direction:column;text-align:center;}
+  .split-img-side{display:none;}
+  .srv-grid{grid-template-columns:1fr;}
+  .map-card{display:none;}
+  .ab-mv{grid-template-columns:1fr;}
+}
+@media(max-width:480px){
+  .pg-grid{grid-template-columns:1fr;grid-auto-rows:220px;}
+  .hero-btns{flex-direction:column;}
+  .proc-steps{grid-template-columns:1fr;gap:2rem;}
+  body{cursor:auto;}
+  #cur,#curl{display:none;}
+  .team-grid{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="curl"></div>
+
+<!-- WhatsApp Float -->
+<div class="wa-float">
+  <div class="wa-bubble" id="waBubble">
+    <p><strong>Hello! 👋</strong><br>Let's transform your space. Chat with us now!</p>
+    <a href="https://wa.me/919999999999?text=Hi%20RD%20Interior!%20I%27d%20love%20to%20discuss%20my%20interior%20project." target="_blank" class="btn btn-g" style="font-size:0.6rem;padding:0.6rem 1.2rem;margin-top:0.5rem;">Chat Now</a>
+  </div>
+  <button class="wa-btn" onclick="toggleWa()" aria-label="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </button>
+</div>
+
+<!-- Call Float -->
+<div class="call-float">
+  <a href="tel:+919999999999" class="call-a">
+    <i class="fas fa-phone-alt"></i>
+    <span>+91 99999 99999</span>
+  </a>
+</div>
+
+<!-- NAVBAR -->
+<nav id="nav">
+  <a href="#" class="logo-wrap" onclick="go('home')">
+    <div class="logo-mark"><span>RD</span></div>
+    <div class="logo-text-wrap">
+      <span class="logo-name">RD Interior</span>
+      <span class="logo-sub">Luxury Design Studio</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="go('home')">Home</a></li>
+    <li><a href="#" onclick="go('about')">About</a></li>
+    <li><a href="#" onclick="go('services')">Services</a></li>
+    <li><a href="#" onclick="go('portfolio')">Portfolio</a></li>
+    <li><a href="#" onclick="go('blog')">Blog</a></li>
+    <li><a href="#" class="nav-cta-btn" onclick="openModal()"><i class="fas fa-leaf"></i>Free Consultation</a></li>
+  </ul>
+  <button class="burger" onclick="toggleMob()"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- Mobile Menu -->
+<div id="mob">
+  <button class="mob-close" onclick="toggleMob()"><i class="fas fa-times"></i></button>
+  <a href="#" onclick="go('home');toggleMob()">Home</a>
+  <a href="#" onclick="go('about');toggleMob()">About</a>
+  <a href="#" onclick="go('services');toggleMob()">Services</a>
+  <a href="#" onclick="go('portfolio');toggleMob()">Portfolio</a>
+  <a href="#" onclick="go('blog');toggleMob()">Blog</a>
+  <a href="#" onclick="openModal();toggleMob()" style="color:var(--sage)">Consultation</a>
+</div>
+
+<!-- ══ HOME ══ -->
+<div class="pg on" id="pg-home">
+
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <svg class="hero-leaf" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M200 380 C200 380 20 300 20 160 C20 60 120 20 200 20 C280 20 380 60 380 160 C380 300 200 380 200 380Z" fill="#5BA878"/>
+      <line x1="200" y1="380" x2="200" y2="20" stroke="#3a6e4f" stroke-width="2"/>
+      <path d="M200 280 C170 240 130 220 80 210" stroke="#3a6e4f" stroke-width="1" stroke-dasharray="4,4"/>
+      <path d="M200 220 C230 180 280 170 330 165" stroke="#3a6e4f" stroke-width="1" stroke-dasharray="4,4"/>
+      <path d="M200 160 C170 120 130 110 90 105" stroke="#3a6e4f" stroke-width="1" stroke-dasharray="4,4"/>
+      <path d="M200 100 C230 70 270 60 310 58" stroke="#3a6e4f" stroke-width="1" stroke-dasharray="4,4"/>
+    </svg>
+    <div class="hero-topbar"></div>
+    <div class="hero-inner">
+      <div class="hero-tag-wrap">
+        <div class="hero-dot"></div>
+        <span class="hero-tag-txt">West Bengal's Premier Design Studio · Est. 2014</span>
+      </div>
+      <h1 class="h1 hero-h">Spaces That Tell<br><em>Your Story</em></h1>
+      <p class="hero-p">We transform houses into extraordinary homes — where every corner reflects your taste, and every material speaks of refinement.</p>
+      <div class="hero-btns">
+        <a href="#" class="btn btn-g" onclick="openModal()"><i class="fas fa-calendar-alt"></i>Free Consultation</a>
+        <a href="#" class="btn btn-o" onclick="go('portfolio')"><i class="fas fa-images"></i>View Portfolio</a>
+      </div>
+    </div>
+    <div class="scroll-ind"><span>Scroll</span><div class="scroll-line"></div></div>
+    <div class="hero-stats">
+      <div><div class="hstat-num">10+</div><div class="hstat-lbl">Years</div></div>
+      <div><div class="hstat-num">500+</div><div class="hstat-lbl">Projects</div></div>
+      <div><div class="hstat-num">100%</div><div class="hstat-lbl">Satisfaction</div></div>
+    </div>
+  </section>
+
+  <div class="marquee-bar">
+    <div class="marquee-track">
+      <span class="mq-item">Luxury Living Rooms</span><span class="mq-item">Modular Kitchens</span><span class="mq-item">Master Bedrooms</span><span class="mq-item">False Ceiling Design</span><span class="mq-item">3D Visualisation</span><span class="mq-item">Office Interiors</span><span class="mq-item">Custom Furniture</span><span class="mq-item">Premium Materials</span>
+      <span class="mq-item">Luxury Living Rooms</span><span class="mq-item">Modular Kitchens</span><span class="mq-item">Master Bedrooms</span><span class="mq-item">False Ceiling Design</span><span class="mq-item">3D Visualisation</span><span class="mq-item">Office Interiors</span><span class="mq-item">Custom Furniture</span><span class="mq-item">Premium Materials</span>
+    </div>
+  </div>
+
+  <div class="split-dark reveal-l">
+    <div class="split-img-side">
+      <img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=900&q=85" alt="RD Interior Studio"/>
+      <div class="split-img-badge"><div class="sib-num">500+</div><div class="sib-lbl">Completed Projects</div></div>
+      <div class="split-img-line"></div>
+    </div>
+    <div class="split-content">
+      <div class="tag">Why Choose Us</div>
+      <h2 class="h2">We Don't Just Design.<br><span class="italic">We Create Legacies.</span></h2>
+      <p class="sub" style="margin-top:1rem;">Every project is a story of refined taste, meticulous craftsmanship, and spaces that speak to the soul. From concept to completion, we deliver nothing short of extraordinary.</p>
+      <div class="perks">
+        <div class="perk"><div class="perk-ic"><i class="fas fa-medal"></i></div><div class="perk-t">Award-Winning</div><p class="perk-d">Recognised for excellence across Eastern India's interior design industry.</p></div>
+        <div class="perk"><div class="perk-ic"><i class="fas fa-gem"></i></div><div class="perk-t">Premium Materials</div><p class="perk-d">Only the finest materials sourced from certified global suppliers.</p></div>
+        <div class="perk"><div class="perk-ic"><i class="fas fa-cube"></i></div><div class="perk-t">3D Visualisation</div><p class="perk-d">Photo-realistic 3D before a single nail is placed — zero surprises.</p></div>
+        <div class="perk"><div class="perk-ic"><i class="fas fa-shield-alt"></i></div><div class="perk-t">5-Year Warranty</div><p class="perk-d">Comprehensive after-service warranty for total peace of mind.</p></div>
+      </div>
+      <a href="#" class="btn btn-g" style="margin-top:2.8rem;" onclick="go('about')">Our Story <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+
+  <div class="srv-section reveal">
+    <div class="srv-header">
+      <div>
+        <div class="tag" style="color:var(--accent);"><span style="color:var(--accent);">What We Offer</span></div>
+        <h2 class="h2" style="color:var(--forest);">Premium Interior<br><span style="font-style:italic;color:var(--accent);">Services</span></h2>
+      </div>
+      <div>
+        <p style="font-size:0.88rem;line-height:2;color:#4A6355;margin-bottom:1.5rem;">From concept to completion, every service delivered with the precision and luxury your space deserves.</p>
+        <a href="#" class="btn btn-dark" onclick="go('services')">All Services <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+    <div class="srv-grid">
+      <div class="srv-card"><div class="srv-n">01</div><div class="srv-ic"><i class="fas fa-drafting-compass"></i></div><div class="srv-name">2D / 3D Design Layouts</div><p class="srv-desc">Photo-realistic renders and floor plans that let you experience your space before it's built.</p><a class="srv-link" href="#" onclick="go('services')">Explore <i class="fas fa-arrow-right"></i></a></div>
+      <div class="srv-card"><div class="srv-n">02</div><div class="srv-ic"><i class="fas fa-utensils"></i></div><div class="srv-name">Modular Kitchen</div><p class="srv-desc">German-engineered kitchens with soft-close hardware, smart storage, and premium countertops.</p><a class="srv-link" href="#" onclick="go('services')">Explore <i class="fas fa-arrow-right"></i></a></div>
+      <div class="srv-card"><div class="srv-n">03</div><div class="srv-ic"><i class="fas fa-couch"></i></div><div class="srv-name">Custom Furniture</div><p class="srv-desc">Bespoke pieces crafted to your exact specifications — every item a genuine work of art.</p><a class="srv-link" href="#" onclick="go('services')">Explore <i class="fas fa-arrow-right"></i></a></div>
+      <div class="srv-card"><div class="srv-n">04</div><div class="srv-ic"><i class="fas fa-lightbulb"></i></div><div class="srv-name">False Ceiling Design</div><p class="srv-desc">Stunning ceilings with integrated LED lighting and cove illumination for perfect ambiance.</p><a class="srv-link" href="#" onclick="go('services')">Explore <i class="fas fa-arrow-right"></i></a></div>
+      <div class="srv-card"><div class="srv-n">05</div><div class="srv-ic"><i class="fas fa-paint-roller"></i></div><div class="srv-name">Painting & Textures</div><p class="srv-desc">Premium texture paints, designer wallpapers, and bespoke murals for every wall.</p><a class="srv-link" href="#" onclick="go('services')">Explore <i class="fas fa-arrow-right"></i></a></div>
+      <div class="srv-card"><div class="srv-n">06</div><div class="srv-ic"><i class="fas fa-bolt"></i></div><div class="srv-name">Electrical & Plumbing</div><p class="srv-desc">Complete electrical, smart home, and plumbing by ISI-certified professionals.</p><a class="srv-link" href="#" onclick="go('services')">Explore <i class="fas fa-arrow-right"></i></a></div>
+    </div>
+  </div>
+
+  <div class="proc-section reveal">
+    <div style="text-align:center;"><div class="tag" style="justify-content:center;"><span>How We Work</span></div><h2 class="h2" style="text-align:center;">From Vision to <span class="italic">Reality</span></h2></div>
+    <div class="proc-steps">
+      <div class="pstep"><div class="pstep-orb">01</div><div class="pstep-t">Discovery</div><p class="pstep-d">We understand your lifestyle, aesthetic preferences, and vision through a detailed consultation.</p></div>
+      <div class="pstep"><div class="pstep-orb">02</div><div class="pstep-t">Design</div><p class="pstep-d">Custom mood boards, precise floor plans, and immersive 3D renders crafted for your approval.</p></div>
+      <div class="pstep"><div class="pstep-orb">03</div><div class="pstep-t">Execution</div><p class="pstep-d">Skilled artisans bring every detail to life with premium materials and meticulous precision.</p></div>
+      <div class="pstep"><div class="pstep-orb">04</div><div class="pstep-t">Handover</div><p class="pstep-d">Your transformed space delivered on time with a full walkthrough and 5-year warranty.</p></div>
+    </div>
+  </div>
+
+  <div class="port-section reveal">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;">
+      <div><div class="tag">Our Work</div><h2 class="h2">Featured <span class="italic">Projects</span></h2></div>
+      <a href="#" class="btn btn-o" onclick="go('portfolio')">Full Portfolio <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="pg-grid" style="margin-top:3rem;">
+      <div class="pi"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1200&q=85" alt="Living Room"/><div class="pi-ov"><div><div class="pi-cat">Living Room</div><div class="pi-name">Modern Minimalist Villa</div></div></div></div>
+      <div class="pi"><img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=85" alt="Kitchen"/><div class="pi-ov"><div><div class="pi-cat">Kitchen</div><div class="pi-name">Italian Modular Kitchen</div></div></div></div>
+      <div class="pi"><img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=85" alt="Bedroom"/><div class="pi-ov"><div><div class="pi-cat">Bedroom</div><div class="pi-name">Presidential Suite</div></div></div></div>
+      <div class="pi"><img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&q=85" alt="Office"/><div class="pi-ov"><div><div class="pi-cat">Office</div><div class="pi-name">Executive Suite</div></div></div></div>
+      <div class="pi"><img src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?w=700&q=85" alt="Bathroom"/><div class="pi-ov"><div><div class="pi-cat">Bathroom</div><div class="pi-name">Spa Ensuite</div></div></div></div>
+      <div class="pi"><img src="https://images.unsplash.com/photo-1560448205-4d9b3e6bb6db?w=700&q=85" alt="Dining"/><div class="pi-ov"><div><div class="pi-cat">Dining</div><div class="pi-name">Fine Dining Space</div></div></div></div>
+    </div>
+  </div>
+
+  <div class="testi-section reveal">
+    <div style="text-align:center;"><div class="tag" style="justify-content:center;color:var(--accent);"><span style="color:var(--accent);">Client Stories</span></div><h2 class="h2" style="color:var(--forest);">What Our <span style="font-style:italic;color:var(--accent);">Clients Say</span></h2></div>
+    <div class="testi-grid">
+      <div class="tc"><div class="tc-stars">★★★★★</div><div class="tc-quote">"</div><p class="tc-txt">RD Interior completely transformed our 3BHK. The 3D previews were spot-on and the final result was jaw-dropping. Every guest who visits can't stop complimenting the space.</p><div class="tc-auth"><div class="tc-av">A</div><div><div class="tc-name">Arjun Sharma</div><div class="tc-role">Homeowner · Kolkata</div></div></div></div>
+      <div class="tc"><div class="tc-stars">★★★★★</div><div class="tc-quote">"</div><p class="tc-txt">The modular kitchen is breathtaking. Every drawer, every finish — perfectly engineered. Their team was professional, on time, and genuinely passionate about quality.</p><div class="tc-auth"><div class="tc-av">P</div><div><div class="tc-name">Priya Dutta</div><div class="tc-role">Apartment Owner · Durgapur</div></div></div></div>
+      <div class="tc"><div class="tc-stars">★★★★★</div><div class="tc-quote">"</div><p class="tc-txt">Our office now exudes creativity and confidence. RD Interior understood our brand identity and wove it seamlessly into the space. Outstanding in every single way.</p><div class="tc-auth"><div class="tc-av">R</div><div><div class="tc-name">Rahul Mehta</div><div class="tc-role">Business Owner · Asansol</div></div></div></div>
+    </div>
+  </div>
+
+  <div class="cta-wrap reveal">
+    <div class="cta-bg"></div>
+    <div class="tag" style="justify-content:center;position:relative;z-index:1;color:var(--pale);"><span style="color:var(--pale);">Limited Slots Available</span></div>
+    <h2 class="h2" style="position:relative;z-index:1;">Book Your Free Design<br><span class="italic">Consultation Today</span></h2>
+    <p style="position:relative;z-index:1;max-width:480px;margin:1rem auto 2.8rem;font-size:0.9rem;color:rgba(168,201,182,0.75);">Transform your space with West Bengal's most trusted luxury interior studio.</p>
+    <a href="#" class="btn btn-g" style="position:relative;z-index:1;" onclick="openModal()"><i class="fas fa-calendar-check"></i>Schedule Now</a>
+  </div>
+
+  <div class="map-sec">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d29342.985523697073!2d87.29695!3d23.5204!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f71f6bdc37b8b3%3A0xd4f7bbb6f4e67d7!2sDurgapur%2C%20West%20Bengal!5e0!3m2!1sen!2sin!4v1" allowfullscreen loading="lazy"></iframe>
+    <div class="map-card"><div class="map-pin"><i class="fas fa-map-marker-alt"></i></div><h3>RD Interior Studio</h3><p>City Centre, Durgapur<br>West Bengal – 713216<br><br><i class="fas fa-clock" style="color:var(--sage);margin-right:4px;"></i>Mon–Sat: 10AM – 7PM</p></div>
+  </div>
+
+  <div class="contact-section reveal">
+    <div style="text-align:center;margin-bottom:1rem;"><div class="tag" style="justify-content:center;">Get In Touch</div><h2 class="h2">Start Your Design <span class="italic">Journey</span></h2><p class="sub" style="max-width:480px;margin:0.8rem auto 0;">Tell us about your project. We respond within 24 hours.</p></div>
+    <div class="contact-grid">
+      <div>
+        <div class="ci"><div class="ci-ic"><i class="fas fa-map-marker-alt"></i></div><div><div class="ci-lbl">Address</div><div class="ci-val">City Centre, Durgapur, WB – 713216</div></div></div>
+        <div class="ci"><div class="ci-ic"><i class="fas fa-phone-alt"></i></div><div><div class="ci-lbl">Phone / WhatsApp</div><div class="ci-val">+91 99999 99999</div></div></div>
+        <div class="ci"><div class="ci-ic"><i class="fas fa-envelope"></i></div><div><div class="ci-lbl">Email</div><div class="ci-val">hello@rdinterior.in</div></div></div>
+        <div class="ci" style="border-bottom:none;"><div class="ci-ic"><i class="fas fa-clock"></i></div><div><div class="ci-lbl">Hours</div><div class="ci-val">Mon – Sat: 10AM – 7PM</div></div></div>
+        <div style="margin-top:2.5rem;display:flex;flex-direction:column;gap:1rem;">
+          <a href="https://wa.me/919999999999" target="_blank" class="btn btn-g"><i class="fab fa-whatsapp"></i>Chat on WhatsApp</a>
+          <a href="tel:+919999999999" class="btn btn-o"><i class="fas fa-phone-alt"></i>Call Now</a>
+        </div>
+      </div>
+      <form class="cf" onsubmit="subForm(event)">
+        <div class="fr"><div class="fg"><label class="fl">Full Name *</label><input type="text" class="fc" placeholder="Your name" required/></div><div class="fg"><label class="fl">Phone *</label><input type="tel" class="fc" placeholder="+91 00000 00000" required/></div></div>
+        <div class="fg"><label class="fl">Email</label><input type="email" class="fc" placeholder="your@email.com"/></div>
+        <div class="fg"><label class="fl">Service</label><select class="fc fsel"><option value="">Select a service</option><option>2D / 3D Design Layout</option><option>Modular Kitchen</option><option>Custom Furniture</option><option>False Ceiling Design</option><option>Full Home Interior</option><option>Office Interior</option></select></div>
+        <div class="fg"><label class="fl">Message</label><textarea class="fc" placeholder="Tell us about your project, budget, and timeline..."></textarea></div>
+        <div class="fsuccess" id="formOk">✓ Message sent! We'll reach out within 24 hours.</div>
+        <button type="submit" class="btn btn-g" style="align-self:flex-start;">Send Message <i class="fas fa-paper-plane"></i></button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-main">
+      <div>
+        <a href="#" onclick="go('home')" class="logo-wrap" style="display:inline-flex;margin-bottom:1.2rem;"><div class="logo-mark"><span>RD</span></div><div class="logo-text-wrap"><span class="logo-name">RD Interior</span><span class="logo-sub">Luxury Design Studio</span></div></a>
+        <p class="footer-about">We transform living spaces into extraordinary experiences. With over 10 years of design excellence and 500+ completed projects, RD Interior is West Bengal's most trusted luxury interior studio.</p>
+        <div class="socials"><a href="#" class="soc-a"><i class="fab fa-instagram"></i></a><a href="#" class="soc-a"><i class="fab fa-facebook-f"></i></a><a href="#" class="soc-a"><i class="fab fa-youtube"></i></a><a href="#" class="soc-a"><i class="fab fa-pinterest-p"></i></a><a href="https://wa.me/919999999999" target="_blank" class="soc-a"><i class="fab fa-whatsapp"></i></a></div>
+      </div>
+      <div><div class="fc-h">Quick Links</div><ul class="fl-list"><li><a href="#" onclick="go('home')">Home</a></li><li><a href="#" onclick="go('about')">About Us</a></li><li><a href="#" onclick="go('services')">Services</a></li><li><a href="#" onclick="go('portfolio')">Portfolio</a></li><li><a href="#" onclick="go('blog')">Blog</a></li></ul></div>
+      <div><div class="fc-h">Services</div><ul class="fl-list"><li><a href="#">3D Design Layouts</a></li><li><a href="#">Modular Kitchen</a></li><li><a href="#">Custom Furniture</a></li><li><a href="#">False Ceiling</a></li><li><a href="#">Painting & Textures</a></li><li><a href="#">Electrical & Plumbing</a></li></ul></div>
+      <div><div class="fc-h">Contact</div><ul class="fl-list"><li><a href="#">City Centre, Durgapur</a></li><li><a href="tel:+919999999999">+91 99999 99999</a></li><li><a href="mailto:hello@rdinterior.in">hello@rdinterior.in</a></li><li><a href="#">Mon–Sat: 10AM–7PM</a></li></ul></div>
+    </div>
+    <div class="footer-bot"><p>© 2025 <span>RD Interior</span>. All rights reserved. Crafted with care in Durgapur.</p><p>Privacy Policy · Terms of Service</p></div>
+  </footer>
+</div>
+
+<!-- ══ ABOUT ══ -->
+<div class="pg" id="pg-about">
+  <div class="sp-dark"></div>
+  <div class="split-dark">
+    <div class="split-img-side"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=900&q=85" alt="Studio"/><div class="split-img-badge"><div class="sib-num">10+</div><div class="sib-lbl">Years of Excellence</div></div><div class="split-img-line"></div></div>
+    <div class="split-content"><div class="tag">Our Story</div><h1 class="h1">Passion for<br><span class="italic">Perfect Spaces</span></h1><p class="sub" style="margin:1.2rem 0;">Founded in 2014, RD Interior was born from a simple belief: every person deserves a space that truly reflects who they are. What began as a small studio in Durgapur has grown into one of West Bengal's most celebrated design firms.</p><p class="sub">Our team of 25+ designers, architects, and craftspeople bring decades of combined expertise and a relentless pursuit of perfection.</p><a href="#" class="btn btn-g" style="margin-top:2.5rem;" onclick="openModal()"><i class="fas fa-calendar-alt"></i>Book Consultation</a></div>
+  </div>
+  <div style="padding:7rem 5%;background:var(--white);">
+    <div style="text-align:center;"><div class="tag" style="justify-content:center;color:var(--accent);"><span style="color:var(--accent);">Our Purpose</span></div><h2 class="h2" style="color:var(--forest);">Mission &amp; <span style="font-style:italic;color:var(--accent);">Vision</span></h2></div>
+    <div class="ab-mv"><div class="mvcard"><div class="mvcard-ic"><i class="fas fa-bullseye"></i></div><h3>Our Mission</h3><p>To transform ordinary spaces into extraordinary experiences by combining innovative design, premium craftsmanship, and a deep understanding of each client's unique lifestyle.</p></div><div class="mvcard"><div class="mvcard-ic"><i class="fas fa-eye"></i></div><h3>Our Vision</h3><p>To be the most trusted luxury interior design studio across Eastern India, setting new benchmarks for design excellence, client satisfaction, and timeless craftsmanship.</p></div></div>
+  </div>
+  <div style="padding:7rem 5%;background:var(--deep);">
+    <div style="text-align:center;"><div class="tag" style="justify-content:center;"><span>The Minds Behind RD</span></div><h2 class="h2" style="text-align:center;">Meet Our <span class="italic">Team</span></h2></div>
+    <div class="team-grid">
+      <div class="team-card"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=500&q=85" alt="Raj Dutta" class="team-img"/><div class="team-info"><div class="team-name">Raj Dutta</div><div class="team-role">Founder & Principal Designer</div></div></div>
+      <div class="team-card"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500&q=85" alt="Riya Sen" class="team-img"/><div class="team-info"><div class="team-name">Riya Sen</div><div class="team-role">Creative Director</div></div></div>
+      <div class="team-card"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=500&q=85" alt="Arnab Ghosh" class="team-img"/><div class="team-info"><div class="team-name">Arnab Ghosh</div><div class="team-role">Head of Architecture</div></div></div>
+      <div class="team-card"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=500&q=85" alt="Neha Banerjee" class="team-img"/><div class="team-info"><div class="team-name">Neha Banerjee</div><div class="team-role">3D Visualisation Lead</div></div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5rem;margin-top:6rem;align-items:start;">
+      <div><div class="tag">Our Journey</div><h2 class="h2">A Decade of <span class="italic">Excellence</span></h2></div>
+      <div class="tl">
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-yr">2014</div><div class="tl-t">The Beginning</div><p class="tl-d">Founded in Durgapur with 3 passionate designers and a vision to redefine luxury living.</p></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-yr">2016</div><div class="tl-t">First 100 Projects</div><p class="tl-d">Celebrated our 100th project, expanding to 10 specialists with a dedicated 3D lab.</p></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-yr">2019</div><div class="tl-t">Award Recognition</div><p class="tl-d">"Best Interior Design Studio – Eastern India" — cementing our leadership position.</p></div>
+        <div class="tl-item"><div class="tl-dot"></div><div class="tl-yr">2022</div><div class="tl-t">500+ Projects</div><p class="tl-d">A landmark — 500 dreams transformed across homes, offices, and hospitality spaces.</p></div>
+        <div class="tl-item" style="padding-bottom:0;"><div class="tl-dot"></div><div class="tl-yr">2025</div><div class="tl-t">The Future</div><p class="tl-d">Expanding into smart home integration, sustainable design, and AR room previews.</p></div>
+      </div>
+    </div>
+  </div>
+  <footer><div class="footer-bot" style="background:var(--deep);border-top:1px solid rgba(91,168,120,0.1);"><p>© 2025 <span>RD Interior</span>. All rights reserved.</p><a href="#" onclick="go('home')" style="color:var(--tdd);font-size:0.7rem;">← Back to Home</a></div></footer>
+</div>
+
+<!-- ══ SERVICES ══ -->
+<div class="pg" id="pg-services">
+  <div class="srv-hero">
+    <div class="srv-hero-bg"></div>
+    <div class="tag" style="justify-content:center;">Complete Interior Solutions</div>
+    <h1 class="h1">Premium Interior <span class="italic">Services</span></h1>
+    <p style="font-size:0.9rem;color:rgba(168,201,182,0.75);max-width:500px;margin:1rem auto 0;">From concept to completion — every service crafted with luxury and precision.</p>
+  </div>
+  <div style="padding:6rem 5%;background:var(--white);">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:2rem;">
+      <div style="border:1px solid rgba(46,125,82,0.15);overflow:hidden;transition:all 0.35s;" onmouseover="this.style.borderColor='var(--accent)';this.style.background='var(--off)'" onmouseout="this.style.borderColor='rgba(46,125,82,0.15)';this.style.background='var(--white)'"><img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=700&q=85" style="width:100%;aspect-ratio:16/9;object-fit:cover;"/><div style="padding:2rem;"><div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;"><div class="srv-ic"><i class="fas fa-drafting-compass"></i></div><h3 style="font-family:var(--serif);font-size:1.25rem;color:var(--forest);">2D / 3D Design Layouts</h3></div><p style="font-size:0.82rem;line-height:2;color:#4A6355;margin-bottom:1rem;">Photo-realistic renderings and precise floor plans to approve every detail before construction.</p><div style="font-size:0.7rem;color:var(--accent);">✓ Walkthrough Videos &nbsp; ✓ VR-Ready Renders &nbsp; ✓ Unlimited Revisions</div></div></div>
+      <div style="border:1px solid rgba(46,125,82,0.15);overflow:hidden;transition:all 0.35s;" onmouseover="this.style.borderColor='var(--accent)';this.style.background='var(--off)'" onmouseout="this.style.borderColor='rgba(46,125,82,0.15)';this.style.background='var(--white)'"><img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=700&q=85" style="width:100%;aspect-ratio:16/9;object-fit:cover;"/><div style="padding:2rem;"><div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;"><div class="srv-ic"><i class="fas fa-utensils"></i></div><h3 style="font-family:var(--serif);font-size:1.25rem;color:var(--forest);">Modular Kitchen</h3></div><p style="font-size:0.82rem;line-height:2;color:#4A6355;margin-bottom:1rem;">German-engineered modular kitchens with soft-close hardware, smart storage, and premium countertops.</p><div style="font-size:0.7rem;color:var(--accent);">✓ European Hardware &nbsp; ✓ Anti-Termite Wood &nbsp; ✓ 5-Year Warranty</div></div></div>
+      <div style="border:1px solid rgba(46,125,82,0.15);overflow:hidden;transition:all 0.35s;" onmouseover="this.style.borderColor='var(--accent)';this.style.background='var(--off)'" onmouseout="this.style.borderColor='rgba(46,125,82,0.15)';this.style.background='var(--white)'"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=700&q=85" style="width:100%;aspect-ratio:16/9;object-fit:cover;"/><div style="padding:2rem;"><div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;"><div class="srv-ic"><i class="fas fa-couch"></i></div><h3 style="font-family:var(--serif);font-size:1.25rem;color:var(--forest);">Furniture Customisation</h3></div><p style="font-size:0.82rem;line-height:2;color:#4A6355;margin-bottom:1rem;">Bespoke furniture crafted by master artisans to your exact dimensions, style, and fabric choices.</p><div style="font-size:0.7rem;color:var(--accent);">✓ Custom Dimensions &nbsp; ✓ Premium Fabrics &nbsp; ✓ Handcrafted</div></div></div>
+      <div style="border:1px solid rgba(46,125,82,0.15);overflow:hidden;transition:all 0.35s;" onmouseover="this.style.borderColor='var(--accent)';this.style.background='var(--off)'" onmouseout="this.style.borderColor='rgba(46,125,82,0.15)';this.style.background='var(--white)'"><img src="https://images.unsplash.com/photo-1565182999561-18d7dc61c393?w=700&q=85" style="width:100%;aspect-ratio:16/9;object-fit:cover;"/><div style="padding:2rem;"><div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;"><div class="srv-ic"><i class="fas fa-lightbulb"></i></div><h3 style="font-family:var(--serif);font-size:1.25rem;color:var(--forest);">False Ceiling Design</h3></div><p style="font-size:0.82rem;line-height:2;color:#4A6355;margin-bottom:1rem;">Gypsum, POP, and designer ceiling systems with LED cove lighting and statement fixtures.</p><div style="font-size:0.7rem;color:var(--accent);">✓ LED Integration &nbsp; ✓ Sound Dampening &nbsp; ✓ Fire-Rated</div></div></div>
+      <div style="border:1px solid rgba(46,125,82,0.15);overflow:hidden;transition:all 0.35s;" onmouseover="this.style.borderColor='var(--accent)';this.style.background='var(--off)'" onmouseout="this.style.borderColor='rgba(46,125,82,0.15)';this.style.background='var(--white)'"><img src="https://images.unsplash.com/photo-1586105251261-72a756497a11?w=700&q=85" style="width:100%;aspect-ratio:16/9;object-fit:cover;"/><div style="padding:2rem;"><div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;"><div class="srv-ic"><i class="fas fa-paint-roller"></i></div><h3 style="font-family:var(--serif);font-size:1.25rem;color:var(--forest);">Painting & Textures</h3></div><p style="font-size:0.82rem;line-height:2;color:#4A6355;margin-bottom:1rem;">Premium texture paints, imported wallpapers, and hand-painted murals that make every wall a statement.</p><div style="font-size:0.7rem;color:var(--accent);">✓ Low-VOC Paints &nbsp; ✓ Designer Textures &nbsp; ✓ Luxury Wallpapers</div></div></div>
+      <div style="border:1px solid rgba(46,125,82,0.15);overflow:hidden;transition:all 0.35s;" onmouseover="this.style.borderColor='var(--accent)';this.style.background='var(--off)'" onmouseout="this.style.borderColor='rgba(46,125,82,0.15)';this.style.background='var(--white)'"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=85" style="width:100%;aspect-ratio:16/9;object-fit:cover;"/><div style="padding:2rem;"><div style="display:flex;align-items:center;gap:1rem;margin-bottom:1rem;"><div class="srv-ic"><i class="fas fa-bolt"></i></div><h3 style="font-family:var(--serif);font-size:1.25rem;color:var(--forest);">Electrical & Plumbing</h3></div><p style="font-size:0.82rem;line-height:2;color:#4A6355;margin-bottom:1rem;">Complete rewiring, smart home automation, and plumbing by ISI-certified professionals.</p><div style="font-size:0.7rem;color:var(--accent);">✓ Smart Switches &nbsp; ✓ Home Automation &nbsp; ✓ Certified Engineers</div></div></div>
+    </div>
+  </div>
+  <div class="cta-wrap"><div class="cta-bg"></div><h2 class="h2" style="position:relative;z-index:1;">Ready to Begin <span class="italic">Your Project?</span></h2><p style="position:relative;z-index:1;max-width:480px;margin:1rem auto 2.8rem;font-size:0.9rem;color:rgba(168,201,182,0.75);">Get a free no-obligation estimate for your dream interior.</p><a href="#" class="btn btn-g" style="position:relative;z-index:1;" onclick="openModal()"><i class="fas fa-calendar-check"></i>Book Free Consultation</a></div>
+  <footer><div class="footer-bot" style="background:var(--deep);border-top:1px solid rgba(91,168,120,0.1);"><p>© 2025 <span>RD Interior</span>. All rights reserved.</p><a href="#" onclick="go('home')" style="color:var(--tdd);font-size:0.7rem;">← Back to Home</a></div></footer>
+</div>
+
+<!-- ══ PORTFOLIO ══ -->
+<div class="pg" id="pg-portfolio">
+  <div class="sp"></div>
+  <div class="port-section">
+    <div><div class="tag">Our Portfolio</div><h1 class="h1">500+ Spaces <span class="italic">Transformed</span></h1><p class="sub" style="max-width:480px;margin-top:0.8rem;">Every project is a testament to craft. Filter by category to explore.</p></div>
+    <div class="port-filters">
+      <button class="fb on" onclick="filt('all',this)">All Projects</button>
+      <button class="fb" onclick="filt('living',this)">Living Room</button>
+      <button class="fb" onclick="filt('bedroom',this)">Bedroom</button>
+      <button class="fb" onclick="filt('kitchen',this)">Kitchen</button>
+      <button class="fb" onclick="filt('office',this)">Office</button>
+      <button class="fb" onclick="filt('bathroom',this)">Bathroom</button>
+    </div>
+    <div class="pg-grid" id="pgrid">
+      <div class="pi" data-c="living"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1200&q=85" alt=""/><div class="pi-ov"><div><div class="pi-cat">Living Room</div><div class="pi-name">Modern Minimalist Villa</div></div></div></div>
+      <div class="pi" data-c="kitchen"><img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=800&q=85" alt=""/><div class="pi-ov"><div><div class="pi-cat">Kitchen</div><div class="pi-name">Italian Modular Kitchen</div></div></div></div>
+      <div class="pi" data-c="bedroom"><img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=85" alt=""/><div class="pi-ov"><div><div class="pi-cat">Bedroom</div><div class="pi-name">Presidential Suite Concept</div></div></div></div>
+      <div class="pi" data-c="office"><img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=800&q=85" alt=""/><div class="pi-ov"><div><div class="pi-cat">Office</div><div class="pi-name">Executive Suite</div></div></div></div>
+      <div class="pi" data-c="bathroom"><img src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?w=700&q=85" alt=""/><div class="pi-ov"><div><div class="pi-cat">Bathroom</div><div class="pi-name">Spa-Inspired Ensuite</div></div></div></div>
+      <div class="pi" data-c="living"><img src="https://images.unsplash.com/photo-1560448205-4d9b3e6bb6db?w=700&q=85" alt=""/><div class="pi-ov"><div><div class="pi-cat">Dining</div><div class="pi-name">Fine Dining Space</div></div></div></div>
+    </div>
+    <div style="text-align:center;margin-top:3.5rem;"><a href="#" class="btn btn-o" onclick="openModal()">Get a Design Consultation <i class="fas fa-arrow-right"></i></a></div>
+  </div>
+  <footer><div class="footer-bot" style="background:var(--deep);border-top:1px solid rgba(91,168,120,0.1);"><p>© 2025 <span>RD Interior</span>. All rights reserved.</p><a href="#" onclick="go('home')" style="color:var(--tdd);font-size:0.7rem;">← Home</a></div></footer>
+</div>
+
+<!-- ══ BLOG ══ -->
+<div class="pg" id="pg-blog">
+  <div class="sp-dark"></div>
+  <div class="blog-section">
+    <div style="text-align:center;"><div class="tag" style="justify-content:center;"><span>Design Insights</span></div><h1 class="h1">Interior Design <span class="italic">Blog</span></h1><p class="sub" style="max-width:460px;margin:0.8rem auto 0;">Expert tips, latest trends, and inspiration for your dream space.</p></div>
+    <div class="blog-grid">
+      <div class="bc"><img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=900&q=85" alt="Blog" class="bc-img"/><div class="bc-body"><div class="bc-cat">Interior Tips</div><h2 class="bc-title">10 Small House Interior Tips That Make Your Space Feel Grand</h2><p class="bc-ex">Discover how strategic lighting, mirror placement, and clever furniture choices transform even the coziest apartments into spacious, airy sanctuaries.</p><div class="bc-meta"><span><i class="fas fa-user"></i> Raj Dutta</span><span><i class="fas fa-calendar"></i> Dec 2024</span><span><i class="fas fa-clock"></i> 6 min</span></div></div></div>
+      <div class="bc"><img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=85" alt="Blog" class="bc-img"/><div class="bc-body"><div class="bc-cat">Kitchen Designs</div><h3 class="bc-title">Top Kitchen Design Trends Dominating 2025</h3><p class="bc-ex">Handleless cabinets, integrated appliances — the modular kitchen of 2025 is sleeker than ever.</p><div class="bc-meta"><span><i class="fas fa-calendar"></i> Nov 2024</span><span><i class="fas fa-clock"></i> 4 min</span></div></div></div>
+      <div class="bc"><img src="https://images.unsplash.com/photo-1565182999561-18d7dc61c393?w=600&q=85" alt="Blog" class="bc-img"/><div class="bc-body"><div class="bc-cat">Lighting Ideas</div><h3 class="bc-title">The Art of Layered Lighting in Luxury Interiors</h3><p class="bc-ex">Ambient, task, and accent — the three layers that separate ordinary rooms from extraordinary ones.</p><div class="bc-meta"><span><i class="fas fa-calendar"></i> Oct 2024</span><span><i class="fas fa-clock"></i> 5 min</span></div></div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5px;margin-top:1.5px;background:rgba(91,168,120,0.08);">
+      <div class="bc"><img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600&q=85" alt="Blog" class="bc-img"/><div class="bc-body"><div class="bc-cat">Home Decor</div><h3 class="bc-title">5 False Ceiling Ideas That Transform Your Rooms</h3><p class="bc-ex">Beyond basic POP — coffered, tray, stretched, and geometric ceilings that add real drama.</p><div class="bc-meta"><span><i class="fas fa-calendar"></i> Sep 2024</span></div></div></div>
+      <div class="bc"><img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=600&q=85" alt="Blog" class="bc-img"/><div class="bc-body"><div class="bc-cat">Space Saving</div><h3 class="bc-title">Smart Storage Solutions for Indian Apartments</h3><p class="bc-ex">Built-in storage, under-stair solutions, and multifunctional furniture for compact urban homes.</p><div class="bc-meta"><span><i class="fas fa-calendar"></i> Aug 2024</span></div></div></div>
+      <div class="bc"><img src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?w=600&q=85" alt="Blog" class="bc-img"/><div class="bc-body"><div class="bc-cat">Bedroom Ideas</div><h3 class="bc-title">The Ultimate Guide to a Luxury Master Bedroom</h3><p class="bc-ex">Upholstered headboards, layered bedding, statement lighting — your sanctuary awaits.</p><div class="bc-meta"><span><i class="fas fa-calendar"></i> Jul 2024</span></div></div></div>
+    </div>
+  </div>
+  <footer><div class="footer-bot" style="background:var(--deep);border-top:1px solid rgba(91,168,120,0.1);"><p>© 2025 <span>RD Interior</span>. All rights reserved.</p><a href="#" onclick="go('home')" style="color:var(--tdd);font-size:0.7rem;">← Back to Home</a></div></footer>
+</div>
+
+<!-- ══ MODAL ══ -->
+<div id="modal-ov">
+  <div class="modal-box">
+    <button class="modal-x" onclick="closeModal()">×</button>
+    <div class="modal-tag-s">Free · No Obligation · Respond in 2 Hours</div>
+    <h2 class="modal-h">Book Your<br><em style="font-style:italic;color:var(--sage);">Free Consultation</em></h2>
+    <p class="modal-sub">Fill in your details and our design team will reach out within 2 hours with a personalised proposal.</p>
+    <form onsubmit="subModal(event)" style="display:flex;flex-direction:column;gap:1.1rem;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;">
+        <div class="fg"><label class="fl">Your Name *</label><input type="text" class="fc" placeholder="Full name" required/></div>
+        <div class="fg"><label class="fl">Phone *</label><input type="tel" class="fc" placeholder="+91 00000 00000" required/></div>
+      </div>
+      <div class="fg"><label class="fl">Project Type</label><select class="fc fsel"><option>Home Interior</option><option>Office Interior</option><option>Modular Kitchen</option><option>Single Room</option><option>Full Renovation</option></select></div>
+      <div class="fg"><label class="fl">Budget Range</label><select class="fc fsel"><option>₹2L – ₹5L</option><option>₹5L – ₹10L</option><option>₹10L – ₹20L</option><option>₹20L+</option></select></div>
+      <div id="modalOk" style="display:none;padding:0.9rem;border:1px solid var(--sage);background:rgba(91,168,120,0.08);color:var(--sage);font-size:0.8rem;text-align:center;">✓ Booked! Redirecting to WhatsApp…</div>
+      <button type="submit" class="btn btn-g" style="justify-content:center;"><i class="fab fa-whatsapp"></i> Book via WhatsApp</button>
+      <p style="text-align:center;font-size:0.65rem;color:var(--tdd);">Or call: <a href="tel:+919999999999" style="color:var(--sage);">+91 99999 99999</a></p>
+    </form>
+  </div>
+</div>
+
+<script>
+// Cursor
+const curEl=document.getElementById('cur'),curlEl=document.getElementById('curl');
+let mx=0,my=0,fx=0,fy=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;curEl.style.left=mx+'px';curEl.style.top=my+'px';});
+(function a(){fx+=(mx-fx)*0.12;fy+=(my-fy)*0.12;curlEl.style.left=fx+'px';curlEl.style.top=fy+'px';requestAnimationFrame(a);})();
+// Navbar
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('solid',scrollY>60));
+// Page nav
+function go(pg){document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));document.getElementById('pg-'+pg).classList.add('on');window.scrollTo({top:0,behavior:'smooth'});setTimeout(initReveal,120);}
+// Reveal
+function initReveal(){const obs=new IntersectionObserver(e=>{e.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis');});},{threshold:0.1});document.querySelectorAll('.reveal:not(.vis),.reveal-l:not(.vis),.reveal-r:not(.vis)').forEach(el=>obs.observe(el));}
+initReveal();
+// Mobile
+function toggleMob(){document.getElementById('mob').classList.toggle('on');}
+// Modal
+function openModal(){document.getElementById('modal-ov').classList.add('show');document.body.style.overflow='hidden';}
+function closeModal(){document.getElementById('modal-ov').classList.remove('show');document.body.style.overflow='';}
+document.getElementById('modal-ov').addEventListener('click',function(e){if(e.target===this)closeModal();});
+// WA
+function toggleWa(){document.getElementById('waBubble').classList.toggle('show');}
+setTimeout(()=>{document.getElementById('waBubble').classList.add('show');setTimeout(()=>document.getElementById('waBubble').classList.remove('show'),7000);},5500);
+// Forms
+function subForm(e){e.preventDefault();const el=document.getElementById('formOk');el.style.display='block';e.target.reset();setTimeout(()=>el.style.display='none',5000);}
+function subModal(e){e.preventDefault();document.getElementById('modalOk').style.display='block';const n=e.target.querySelector('input[type="text"]').value;setTimeout(()=>{window.open('https://wa.me/919999999999?text=Hi%20RD%20Interior!%20I%20would%20like%20to%20book%20a%20free%20design%20consultation.%20My%20name%20is%20'+encodeURIComponent(n),'_blank');document.getElementById('modalOk').style.display='none';closeModal();},1800);}
+// Portfolio filter
+function filt(cat,btn){document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));btn.classList.add('on');document.querySelectorAll('#pgrid .pi').forEach(el=>{const show=cat==='all'||el.dataset.c===cat;el.style.display=show?'':'none';if(show){el.style.opacity=0;setTimeout(()=>el.style.opacity=1,60);}});}
+</script>
+</body>
+</html>
